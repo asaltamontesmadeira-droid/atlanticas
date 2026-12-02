@@ -161,6 +161,11 @@
         <input type="text" id="f-name" name="name" autocomplete="name" maxlength="120" required>
       </div>
       <div>
+        <label for="f-bib" data-i18n="f_bib">Nome no dorsal</label>
+        <input type="text" id="f-bib" name="bib" maxlength="20" autocomplete="off" required aria-describedby="f-bib-help">
+        <div class="small" id="f-bib-help" data-i18n="f_bib_help">O nome que queres ver impresso no teu dorsal (máximo 20 caracteres).</div>
+      </div>
+      <div>
         <label for="f-email" data-i18n="f_email">Email</label>
         <input type="email" id="f-email" name="email" autocomplete="email" maxlength="120" required>
       </div>
@@ -304,7 +309,7 @@
       check_again: "Verificar outra vez",
       canceled_text: "O pagamento não foi concluído. A inscrição {code} está registada, mas só fica confirmada depois de pagares.",
       retry_email: "Email usado na inscrição", retry_btn: "Pagar agora",
-      contact_h: "Contactos", contact_lead: "Tens alguma dúvida? Estamos aqui para ajudar!", contact_p: "Se precisas de mais informações sobre o percurso, inscrições ou qualquer outro detalhe da prova, entra em contacto connosco. Será um gosto ajudar-te a fazer parte desta aventura!", contact_social: "Segue-nos também nas redes sociais e acompanha todas as novidades das Atlânticas.", org_by: "Organização:", nav_lookup: "A minha inscrição", lk_h: "A minha inscrição", lk_intro: "Já te inscreveste? Escreve o código de inscrição e o email que usaste para ver o estado da tua inscrição.", lk_code: "Código de inscrição", lk_email: "Email", lk_btn: "Consultar", lk_notfound: "Não encontrámos nenhuma inscrição com estes dados. Confirma o código e o email.", lk_state: "Estado", lk_cat: "Escalão", lk_method: "Pagamento", state_pendente: "Pendente de pagamento", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Cartão ou MB WAY", m_transfer: "Transferência bancária", lk_paid: "A tua inscrição está confirmada. Guarda o teu código.", lk_cancelled: "Esta inscrição foi anulada. Se achas que é um erro, contacta a organização.", lk_pending_online: "Ainda falta o pagamento. Podes pagar agora com cartão ou MB WAY.", lk_pending_transfer: "Ainda não confirmámos a transferência. Faz a transferência de {amount} até {deadline}, indicando o código {code} na descrição.", lk_pay_btn: "Pagar agora com cartão ou MB WAY",
+      contact_h: "Contactos", contact_lead: "Tens alguma dúvida? Estamos aqui para ajudar!", contact_p: "Se precisas de mais informações sobre o percurso, inscrições ou qualquer outro detalhe da prova, entra em contacto connosco. Será um gosto ajudar-te a fazer parte desta aventura!", contact_social: "Segue-nos também nas redes sociais e acompanha todas as novidades das Atlânticas.", org_by: "Organização:", f_bib: "Nome no dorsal", f_bib_help: "O nome que queres ver impresso no teu dorsal (máximo 20 caracteres).", lk_bib: "Nome no dorsal", nav_lookup: "A minha inscrição", lk_h: "A minha inscrição", lk_intro: "Já te inscreveste? Escreve o código de inscrição e o email que usaste para ver o estado da tua inscrição.", lk_code: "Código de inscrição", lk_email: "Email", lk_btn: "Consultar", lk_notfound: "Não encontrámos nenhuma inscrição com estes dados. Confirma o código e o email.", lk_state: "Estado", lk_cat: "Escalão", lk_method: "Pagamento", state_pendente: "Pendente de pagamento", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Cartão ou MB WAY", m_transfer: "Transferência bancária", lk_paid: "A tua inscrição está confirmada. Guarda o teu código.", lk_cancelled: "Esta inscrição foi anulada. Se achas que é um erro, contacta a organização.", lk_pending_online: "Ainda falta o pagamento. Podes pagar agora com cartão ou MB WAY.", lk_pending_transfer: "Ainda não confirmámos a transferência. Faz a transferência de {amount} até {deadline}, indicando o código {code} na descrição.", lk_pay_btn: "Pagar agora com cartão ou MB WAY",
       contact_tbc: "Redes sociais a confirmar", foot: "Corrida de mulheres."
     },
     es: {
@@ -359,7 +364,7 @@
       check_again: "Comprobar otra vez",
       canceled_text: "El pago no se completó. La inscripción {code} está registrada, pero solo queda confirmada cuando pagues.",
       retry_email: "Correo usado en la inscripción", retry_btn: "Pagar ahora",
-      contact_h: "Contacto", contact_lead: "¿Tienes alguna duda? ¡Estamos aquí para ayudarte!", contact_p: "Si necesitas más información sobre el recorrido, las inscripciones o cualquier otro detalle de la carrera, ponte en contacto con nosotras. ¡Será un placer ayudarte a formar parte de esta aventura!", contact_social: "Síguenos también en las redes sociales y descubre todas las novedades de las Atlânticas.", org_by: "Organización:", nav_lookup: "Mi inscripción", lk_h: "Mi inscripción", lk_intro: "¿Ya te has inscrito? Escribe el código de inscripción y el correo que usaste para ver el estado de tu inscripción.", lk_code: "Código de inscripción", lk_email: "Correo electrónico", lk_btn: "Consultar", lk_notfound: "No hemos encontrado ninguna inscripción con estos datos. Comprueba el código y el correo.", lk_state: "Estado", lk_cat: "Categoría", lk_method: "Pago", state_pendente: "Pendiente de pago", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Tarjeta o MB WAY", m_transfer: "Transferencia bancaria", lk_paid: "Tu inscripción está confirmada. Guarda tu código.", lk_cancelled: "Esta inscripción ha sido anulada. Si crees que es un error, contacta con la organización.", lk_pending_online: "Aún falta el pago. Puedes pagar ahora con tarjeta o MB WAY.", lk_pending_transfer: "Aún no hemos confirmado la transferencia. Haz la transferencia de {amount} antes del {deadline}, indicando el código {code} en el concepto.", lk_pay_btn: "Pagar ahora con tarjeta o MB WAY",
+      contact_h: "Contacto", contact_lead: "¿Tienes alguna duda? ¡Estamos aquí para ayudarte!", contact_p: "Si necesitas más información sobre el recorrido, las inscripciones o cualquier otro detalle de la carrera, ponte en contacto con nosotras. ¡Será un placer ayudarte a formar parte de esta aventura!", contact_social: "Síguenos también en las redes sociales y descubre todas las novedades de las Atlânticas.", org_by: "Organización:", f_bib: "Nombre en el dorsal", f_bib_help: "El nombre que quieres que aparezca impreso en tu dorsal (máximo 20 caracteres).", lk_bib: "Nombre en el dorsal", nav_lookup: "Mi inscripción", lk_h: "Mi inscripción", lk_intro: "¿Ya te has inscrito? Escribe el código de inscripción y el correo que usaste para ver el estado de tu inscripción.", lk_code: "Código de inscripción", lk_email: "Correo electrónico", lk_btn: "Consultar", lk_notfound: "No hemos encontrado ninguna inscripción con estos datos. Comprueba el código y el correo.", lk_state: "Estado", lk_cat: "Categoría", lk_method: "Pago", state_pendente: "Pendiente de pago", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Tarjeta o MB WAY", m_transfer: "Transferencia bancaria", lk_paid: "Tu inscripción está confirmada. Guarda tu código.", lk_cancelled: "Esta inscripción ha sido anulada. Si crees que es un error, contacta con la organización.", lk_pending_online: "Aún falta el pago. Puedes pagar ahora con tarjeta o MB WAY.", lk_pending_transfer: "Aún no hemos confirmado la transferencia. Haz la transferencia de {amount} antes del {deadline}, indicando el código {code} en el concepto.", lk_pay_btn: "Pagar ahora con tarjeta o MB WAY",
       contact_tbc: "Redes sociales por confirmar", foot: "Carrera de mujeres."
     },
     en: {
@@ -414,7 +419,7 @@
       check_again: "Check again",
       canceled_text: "The payment was not completed. Registration {code} is recorded, but it is only confirmed once you pay.",
       retry_email: "Email used in the registration", retry_btn: "Pay now",
-      contact_h: "Contact", contact_lead: "Any questions? We are here to help!", contact_p: "If you need more information about the course, registration or any other detail of the race, get in touch. We would be glad to help you be part of this adventure!", contact_social: "Follow us on social media too and keep up with all the news from Atlânticas.", org_by: "Organised by:", nav_lookup: "My registration", lk_h: "My registration", lk_intro: "Already registered? Enter your registration code and the email you used to see your registration status.", lk_code: "Registration code", lk_email: "Email", lk_btn: "Check", lk_notfound: "We could not find a registration with these details. Please check the code and email.", lk_state: "Status", lk_cat: "Category", lk_method: "Payment", state_pendente: "Payment pending", state_paga: "Confirmed", state_anulada: "Cancelled", m_online: "Card or MB WAY", m_transfer: "Bank transfer", lk_paid: "Your registration is confirmed. Please keep your code.", lk_cancelled: "This registration has been cancelled. If you think this is a mistake, contact the organisation.", lk_pending_online: "Payment is still missing. You can pay now by card or MB WAY.", lk_pending_transfer: "We have not confirmed the transfer yet. Please transfer {amount} by {deadline}, putting the code {code} in the description.", lk_pay_btn: "Pay now by card or MB WAY",
+      contact_h: "Contact", contact_lead: "Any questions? We are here to help!", contact_p: "If you need more information about the course, registration or any other detail of the race, get in touch. We would be glad to help you be part of this adventure!", contact_social: "Follow us on social media too and keep up with all the news from Atlânticas.", org_by: "Organised by:", f_bib: "Name on bib", f_bib_help: "The name you want printed on your bib (maximum 20 characters).", lk_bib: "Name on bib", nav_lookup: "My registration", lk_h: "My registration", lk_intro: "Already registered? Enter your registration code and the email you used to see your registration status.", lk_code: "Registration code", lk_email: "Email", lk_btn: "Check", lk_notfound: "We could not find a registration with these details. Please check the code and email.", lk_state: "Status", lk_cat: "Category", lk_method: "Payment", state_pendente: "Payment pending", state_paga: "Confirmed", state_anulada: "Cancelled", m_online: "Card or MB WAY", m_transfer: "Bank transfer", lk_paid: "Your registration is confirmed. Please keep your code.", lk_cancelled: "This registration has been cancelled. If you think this is a mistake, contact the organisation.", lk_pending_online: "Payment is still missing. You can pay now by card or MB WAY.", lk_pending_transfer: "We have not confirmed the transfer yet. Please transfer {amount} by {deadline}, putting the code {code} in the description.", lk_pay_btn: "Pay now by card or MB WAY",
       contact_tbc: "Social media to be confirmed", foot: "Women's race."
     }
   };
@@ -594,7 +599,7 @@
     var dn = names("pt");
     var body = {
       action: "register", lang: lang,
-      name: f.name.value, email: f.email.value,
+      name: f.name.value, bib: f.bib.value, email: f.email.value,
       country: elCountry.value ? nameOf(dn, elCountry.value) : "",
       resident: res ? res.value : "",
       dial: DIALMAP[elDial.value] || "", phone: f.phone.value, birth: f.birth.value,
@@ -603,7 +608,7 @@
       gdpr: document.getElementById("f-gdpr").checked,
       website: document.getElementById("f-website").value
     };
-    if (!body.name.trim() || !body.email.trim() || !body.country || !body.resident || !body.dial || !body.phone.trim() || !body.birth || !body.rules || !body.gdpr) {
+    if (!body.name.trim() || !body.bib.trim() || !body.email.trim() || !body.country || !body.resident || !body.dial || !body.phone.trim() || !body.birth || !body.rules || !body.gdpr) {
       showMsg(t("err_invalid"), true); return;
     }
     elSubmit.disabled = true;
@@ -634,7 +639,8 @@
     p.className = "panel";
     var dl = document.createElement("dl");
     [[t("lk_code"), r.code], [t("lk_state"), t("state_" + st)], [t("lk_cat"), r.category || "—"],
-     [t("lk_method"), t(r.method === "online" ? "m_online" : "m_transfer")]].forEach(function (x) {
+     [t("lk_method"), t(r.method === "online" ? "m_online" : "m_transfer")],
+     [t("lk_bib"), r.bib || "—"]].forEach(function (x) {
       var dt = document.createElement("dt"); dt.textContent = x[0];
       var dd = document.createElement("dd"); dd.textContent = x[1];
       dl.appendChild(dt); dl.appendChild(dd);
