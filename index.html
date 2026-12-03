@@ -7,7 +7,7 @@
 <meta name="description" content="Corrida de mulheres Atlânticas, 2ª edição. Informações, percursos e inscrição.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atlânticas – 2ª Edição | Corrida de mulheres na Madeira">
-<meta property="og:description" content="16 km para caminhar ou correr, a 27 de fevereiro de 2027, da Portela a Machico. Inscrições abertas.">
+<meta property="og:description" content="17 km para caminhar ou correr, a 27 de fevereiro de 2027, da Portela a Machico. Inscrições abertas.">
 <meta property="og:locale" content="pt_PT">
 <meta name="theme-color" content="#0A2540">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +87,16 @@
   .inline { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: end; margin-top: 0.75rem; }
   .inline > div { flex: 1 1 14rem; }
 
+  /* Percurso: mapa e perfil */
+  figure.route { margin: 1.5rem 0; max-width: 46rem; }
+  figure.route h3 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 0.5rem; }
+  .rsvg { display: block; width: 100%; height: auto; background: var(--white); border: 2px solid var(--navy); border-radius: 0.4rem; }
+  .rsvg text { font-family: var(--body); fill: var(--navy); }
+  .rsvg .lb { font-size: 15px; font-weight: 600; }
+  .rsvg .tx { font-size: 12px; }
+  .rsvg .gl { stroke: var(--navy); stroke-opacity: 0.15; }
+  .rsvg .gl2 { stroke: var(--navy); stroke-opacity: 0.5; }
+
   footer { background: var(--navy); color: var(--white); padding: 2.5rem 1.5rem; margin-top: 2rem; }
   footer .foot-inner { max-width: 62rem; margin: 0 auto; }
   footer p { margin-bottom: 0.4rem; }
@@ -112,7 +122,7 @@
     </div>
     <h1>Atlânticas</h1>
     <span class="edicao" data-i18n="edition">2ª Edição</span>
-    <p class="lead" data-i18n="lead">Uma corrida só de mulheres, na Madeira. 16 km para caminhar ou correr, a 27 de fevereiro.</p>
+    <p class="lead" data-i18n="lead">Uma corrida só de mulheres, na Madeira. 17 km para caminhar ou correr, a 27 de fevereiro.</p>
     <a class="btn" href="#inscricao" data-i18n="cta">Quero inscrever-me</a>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -131,7 +141,34 @@
 
   <section id="percurso">
     <h2 data-i18n="course_h">Percurso</h2>
-    <p data-i18n="course_p">16 km de natureza, aventura e paisagens deslumbrantes. Um percurso único, que podes fazer a caminhar ou a correr, ao teu ritmo e desfrutando de cada momento.</p>
+    <p data-i18n="course_p">17 km de natureza, aventura e paisagens deslumbrantes. Um percurso único, que podes fazer a caminhar ou a correr, ao teu ritmo e desfrutando de cada momento.</p>
+    <figure class="route">
+      <h3 data-i18n="map_title">Mapa do percurso: da Portela a Machico</h3>
+    <svg class="rsvg" viewBox="0 0 800 430" role="img" aria-labelledby="map-t">
+      <title id="map-t" data-i18n="map_title">Mapa do percurso: da Portela a Machico</title>
+      <path d="M153.0 121.6 L160.3 114.5 L167.0 118.1 L170.0 116.0 L171.7 117.6 L176.1 117.1 L181.8 125.6 L188.0 129.5 L191.2 129.8 L193.3 133.0 L201.9 138.9 L207.1 140.6 L214.1 138.8 L216.1 130.2 L222.5 135.6 L228.3 135.9 L233.5 129.4 L231.4 123.8 L237.9 125.6 L241.8 121.5 L240.3 113.1 L245.2 109.8 L246.7 104.7 L271.9 97.5 L277.4 91.5 L275.0 89.1 L274.6 85.2 L278.5 79.0 L285.1 75.6 L288.0 70.1 L300.8 67.9 L303.4 65.7 L308.3 67.1 L309.3 62.3 L311.7 59.7 L313.5 46.4 L318.2 43.8 L323.0 44.4 L329.6 40.0 L335.4 42.0 L334.5 54.6 L336.5 57.4 L342.4 51.9 L348.8 55.1 L351.4 46.3 L356.4 44.9 L359.7 41.2 L367.7 43.1 L368.2 44.4 L365.0 46.6 L364.7 50.6 L366.8 55.5 L366.3 67.0 L368.1 63.4 L374.3 57.6 L385.0 55.6 L387.2 51.4 L392.2 58.7 L399.7 57.8 L400.1 60.0 L397.6 64.8 L386.2 70.8 L387.1 76.0 L393.9 78.4 L396.4 77.5 L400.7 80.7 L391.8 93.2 L390.9 100.5 L385.6 106.5 L396.3 106.4 L408.9 91.3 L418.5 94.8 L421.2 89.1 L427.7 92.4 L433.5 89.1 L437.4 91.1 L443.2 87.7 L441.7 82.4 L433.1 74.9 L437.7 65.6 L435.3 62.6 L435.6 58.3 L433.1 55.3 L434.0 54.1 L442.3 55.0 L445.0 48.7 L448.0 48.8 L451.7 58.3 L454.4 57.4 L457.6 53.0 L463.1 61.2 L466.4 63.6 L468.4 62.7 L470.7 56.1 L473.8 54.9 L477.2 61.7 L482.1 61.1 L485.3 64.4 L484.0 67.5 L485.0 70.8 L492.5 74.1 L498.9 67.7 L498.4 64.9 L500.9 66.4 L501.5 63.4 L502.0 64.6 L503.2 62.6 L513.5 57.5 L528.1 55.7 L530.7 52.2 L539.4 52.5 L542.0 46.3 L544.7 44.6 L553.5 43.3 L558.5 45.4 L568.3 58.4 L573.2 56.2 L575.2 61.3 L573.1 68.0 L578.1 70.4 L568.2 77.7 L569.8 81.1 L569.4 85.5 L573.2 91.1 L564.6 90.5 L557.0 99.7 L557.4 104.9 L553.6 107.4 L550.8 126.6 L552.6 137.9 L551.4 140.8 L552.0 146.0 L548.9 160.7 L562.5 154.8 L561.4 160.1 L556.2 165.3 L553.7 172.5 L559.6 177.1 L555.9 181.5 L560.5 185.8 L550.9 189.3 L551.3 193.1 L555.1 199.1 L547.1 202.4 L550.2 207.3 L549.4 219.8 L553.6 225.5 L557.0 226.6 L561.6 225.2 L576.6 225.7 L583.7 223.8 L591.5 225.8 L593.5 229.2 L590.0 237.1 L586.1 240.8 L590.3 243.9 L589.8 248.8 L591.3 249.9 L596.4 247.9 L602.2 239.0 L605.6 237.5 L608.9 238.4 L613.0 243.1 L620.3 245.4 L623.8 250.2 L622.6 251.3 L626.7 257.7 L624.1 263.2 L623.6 269.1 L619.2 271.8 L616.2 276.4 L619.2 283.0 L618.7 286.6 L615.1 292.0 L623.5 287.6 L626.1 288.6 L618.4 311.8 L613.8 317.3 L615.7 322.7 L627.3 332.7 L629.5 338.0 L628.4 346.9 L638.3 355.2 L636.1 356.9 L634.9 361.7 L635.4 368.4 L647.0 369.9" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M153.0 121.6 L160.3 114.5 L167.0 118.1 L170.0 116.0 L171.7 117.6 L176.1 117.1 L181.8 125.6 L188.0 129.5 L191.2 129.8 L193.3 133.0 L201.9 138.9 L207.1 140.6 L214.1 138.8 L216.1 130.2 L222.5 135.6 L228.3 135.9 L233.5 129.4 L231.4 123.8 L237.9 125.6 L241.8 121.5 L240.3 113.1 L245.2 109.8 L246.7 104.7 L271.9 97.5 L277.4 91.5 L275.0 89.1 L274.6 85.2 L278.5 79.0 L285.1 75.6 L288.0 70.1 L300.8 67.9 L303.4 65.7 L308.3 67.1 L309.3 62.3 L311.7 59.7 L313.5 46.4 L318.2 43.8 L323.0 44.4 L329.6 40.0 L335.4 42.0 L334.5 54.6 L336.5 57.4 L342.4 51.9 L348.8 55.1 L351.4 46.3 L356.4 44.9 L359.7 41.2 L367.7 43.1 L368.2 44.4 L365.0 46.6 L364.7 50.6 L366.8 55.5 L366.3 67.0 L368.1 63.4 L374.3 57.6 L385.0 55.6 L387.2 51.4 L392.2 58.7 L399.7 57.8 L400.1 60.0 L397.6 64.8 L386.2 70.8 L387.1 76.0 L393.9 78.4 L396.4 77.5 L400.7 80.7 L391.8 93.2 L390.9 100.5 L385.6 106.5 L396.3 106.4 L408.9 91.3 L418.5 94.8 L421.2 89.1 L427.7 92.4 L433.5 89.1 L437.4 91.1 L443.2 87.7 L441.7 82.4 L433.1 74.9 L437.7 65.6 L435.3 62.6 L435.6 58.3 L433.1 55.3 L434.0 54.1 L442.3 55.0 L445.0 48.7 L448.0 48.8 L451.7 58.3 L454.4 57.4 L457.6 53.0 L463.1 61.2 L466.4 63.6 L468.4 62.7 L470.7 56.1 L473.8 54.9 L477.2 61.7 L482.1 61.1 L485.3 64.4 L484.0 67.5 L485.0 70.8 L492.5 74.1 L498.9 67.7 L498.4 64.9 L500.9 66.4 L501.5 63.4 L502.0 64.6 L503.2 62.6 L513.5 57.5 L528.1 55.7 L530.7 52.2 L539.4 52.5 L542.0 46.3 L544.7 44.6 L553.5 43.3 L558.5 45.4 L568.3 58.4 L573.2 56.2 L575.2 61.3 L573.1 68.0 L578.1 70.4 L568.2 77.7 L569.8 81.1 L569.4 85.5 L573.2 91.1 L564.6 90.5 L557.0 99.7 L557.4 104.9 L553.6 107.4 L550.8 126.6 L552.6 137.9 L551.4 140.8 L552.0 146.0 L548.9 160.7 L562.5 154.8 L561.4 160.1 L556.2 165.3 L553.7 172.5 L559.6 177.1 L555.9 181.5 L560.5 185.8 L550.9 189.3 L551.3 193.1 L555.1 199.1 L547.1 202.4 L550.2 207.3 L549.4 219.8 L553.6 225.5 L557.0 226.6 L561.6 225.2 L576.6 225.7 L583.7 223.8 L591.5 225.8 L593.5 229.2 L590.0 237.1 L586.1 240.8 L590.3 243.9 L589.8 248.8 L591.3 249.9 L596.4 247.9 L602.2 239.0 L605.6 237.5 L608.9 238.4 L613.0 243.1 L620.3 245.4 L623.8 250.2 L622.6 251.3 L626.7 257.7 L624.1 263.2 L623.6 269.1 L619.2 271.8 L616.2 276.4 L619.2 283.0 L618.7 286.6 L615.1 292.0 L623.5 287.6 L626.1 288.6 L618.4 311.8 L613.8 317.3 L615.7 322.7 L627.3 332.7 L629.5 338.0 L628.4 346.9 L638.3 355.2 L636.1 356.9 L634.9 361.7 L635.4 368.4 L647.0 369.9" fill="none" stroke="#D6246E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="153.0" cy="121.6" r="8" fill="#0A2540" stroke="#fff" stroke-width="3"/>
+      <circle cx="647.0" cy="369.9" r="8" fill="#FFC857" stroke="#0A2540" stroke-width="3"/>
+      <text x="139.0" y="126.6" class="lb" text-anchor="end"><tspan data-i18n="map_start">Partida</tspan>: Portela</text>
+      <text x="633.0" y="393.9" class="lb" text-anchor="end"><tspan data-i18n="map_end">Meta</tspan>: Machico</text>
+      <g transform="translate(50 402)"><line x1="0" y1="0" x2="160.8" y2="0" stroke="#0A2540" stroke-width="3"/><line x1="0" y1="-6" x2="0" y2="6" stroke="#0A2540" stroke-width="3"/><line x1="160.8" y1="-6" x2="160.8" y2="6" stroke="#0A2540" stroke-width="3"/><text x="170.8" y="4" class="tx">2 km</text></g>
+      <text x="750" y="406" class="tx" text-anchor="end">N ↑</text>
+    </svg>
+    </figure>
+    <figure class="route">
+      <h3 data-i18n="prof_title">Perfil de altitude</h3>
+    <svg class="rsvg" viewBox="0 0 800 260" role="img" aria-labelledby="prof-t">
+      <title id="prof-t" data-i18n="prof_title">Perfil de altitude</title>
+      <line x1="56" y1="216.0" x2="780" y2="216.0" class="gl"/><text x="48" y="220.0" class="tx" text-anchor="end">0</text><line x1="56" y1="154.5" x2="780" y2="154.5" class="gl"/><text x="48" y="158.5" class="tx" text-anchor="end">200</text><line x1="56" y1="92.9" x2="780" y2="92.9" class="gl"/><text x="48" y="96.9" class="tx" text-anchor="end">400</text><line x1="56" y1="31.4" x2="780" y2="31.4" class="gl"/><text x="48" y="35.4" class="tx" text-anchor="end">600</text>
+      <path d="M56.0 34.7 L94.1 29.9 L103.0 31.6 L112.9 30.4 L121.1 33.0 L138.5 41.6 L146.7 44.7 L162.8 40.6 L179.7 41.9 L189.1 39.3 L196.7 38.7 L205.5 38.9 L214.3 42.8 L222.1 42.9 L240.3 35.6 L247.9 41.5 L256.6 45.2 L258.2 44.9 L274.7 32.8 L283.0 30.6 L292.1 37.5 L300.0 33.3 L308.3 33.8 L318.1 39.3 L326.0 40.3 L342.8 38.4 L368.8 31.9 L411.5 45.3 L428.3 46.3 L437.6 52.5 L454.1 75.7 L463.0 80.9 L471.8 93.7 L480.3 108.7 L488.8 117.1 L497.4 121.4 L515.1 127.5 L523.4 129.2 L547.3 146.8 L565.8 153.3 L574.4 145.5 L583.0 148.2 L608.9 149.8 L626.7 155.1 L635.4 154.2 L649.7 150.2 L653.1 150.4 L660.2 154.3 L678.0 150.9 L695.8 150.0 L703.4 152.8 L711.7 158.5 L720.1 160.4 L726.5 168.1 L737.5 184.8 L753.7 193.7 L771.4 211.9 L780.0 212.1 L780.0 216.0 L56.0 216.0 Z" fill="#D6246E" fill-opacity="0.18"/>
+      <path d="M56.0 34.7 L94.1 29.9 L103.0 31.6 L112.9 30.4 L121.1 33.0 L138.5 41.6 L146.7 44.7 L162.8 40.6 L179.7 41.9 L189.1 39.3 L196.7 38.7 L205.5 38.9 L214.3 42.8 L222.1 42.9 L240.3 35.6 L247.9 41.5 L256.6 45.2 L258.2 44.9 L274.7 32.8 L283.0 30.6 L292.1 37.5 L300.0 33.3 L308.3 33.8 L318.1 39.3 L326.0 40.3 L342.8 38.4 L368.8 31.9 L411.5 45.3 L428.3 46.3 L437.6 52.5 L454.1 75.7 L463.0 80.9 L471.8 93.7 L480.3 108.7 L488.8 117.1 L497.4 121.4 L515.1 127.5 L523.4 129.2 L547.3 146.8 L565.8 153.3 L574.4 145.5 L583.0 148.2 L608.9 149.8 L626.7 155.1 L635.4 154.2 L649.7 150.2 L653.1 150.4 L660.2 154.3 L678.0 150.9 L695.8 150.0 L703.4 152.8 L711.7 158.5 L720.1 160.4 L726.5 168.1 L737.5 184.8 L753.7 193.7 L771.4 211.9 L780.0 212.1" fill="none" stroke="#D6246E" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="56.0" y1="216.0" x2="56.0" y2="221.0" class="gl2"/><text x="56.0" y="236.0" class="tx" text-anchor="middle">0</text><line x1="227.4" y1="216.0" x2="227.4" y2="221.0" class="gl2"/><text x="227.4" y="236.0" class="tx" text-anchor="middle">4</text><line x1="398.8" y1="216.0" x2="398.8" y2="221.0" class="gl2"/><text x="398.8" y="236.0" class="tx" text-anchor="middle">8</text><line x1="570.3" y1="216.0" x2="570.3" y2="221.0" class="gl2"/><text x="570.3" y="236.0" class="tx" text-anchor="middle">12</text><line x1="741.7" y1="216.0" x2="741.7" y2="221.0" class="gl2"/><text x="741.7" y="236.0" class="tx" text-anchor="middle">16</text>
+      <text x="418" y="254" class="tx" text-anchor="middle" data-i18n="prof_x">Distância (km)</text>
+      <text x="14" y="116" class="tx" text-anchor="middle" transform="rotate(-90 14 116)" data-i18n="prof_y">Altitude (m)</text>
+    </svg>
+    </figure>
+    <p><a class="btn" href="Atlanticas%202027.gpx" download data-i18n="gpx_dl">Descarregar o percurso (GPX)</a></p>
   </section>
 
   <section id="informacoes">
@@ -141,7 +178,7 @@
       <div><dt data-i18n="dt_time">Hora</dt><dd data-i18n="dd_time">9h00</dd></div>
       <div><dt data-i18n="dt_start">Partida</dt><dd>Portela, Madeira</dd></div>
       <div><dt data-i18n="dt_place">Local da prova</dt><dd>Machico</dd></div>
-      <div><dt data-i18n="dt_course">Percurso</dt><dd data-i18n="dd_course">16 km, percurso único. Podes fazê-lo em modo caminhada ou a correr.</dd></div>
+      <div><dt data-i18n="dt_course">Percurso</dt><dd data-i18n="dd_course">17 km, percurso único. Podes fazê-lo em modo caminhada ou a correr.</dd></div>
     </dl>
   </section>
 
@@ -262,7 +299,7 @@
       desc: "Corrida de mulheres Atlânticas, 2ª edição. Informações, percursos e inscrição.",
       nav_about: "Sobre", nav_info: "Informações", nav_reg: "Inscrição", nav_contact: "Contactos",
       edition: "2ª Edição",
-      lead: "Uma corrida só de mulheres, na Madeira. 16 km para caminhar ou correr, a 27 de fevereiro.",
+      lead: "Uma corrida só de mulheres, na Madeira. 17 km para caminhar ou correr, a 27 de fevereiro.",
       cta: "Quero inscrever-me",
       about_h: "Sobre a prova",
       about_p1: "Um percurso, muitas mulheres e uma experiência para recordar!",
@@ -270,11 +307,11 @@
       about_p3: "Não importa a idade, a experiência ou a velocidade. O que importa é participar, desfrutar das paisagens, partilhar sorrisos e celebrar a energia feminina em plena natureza.",
       about_p4: "Vem fazer parte desta aventura. O caminho é nosso!",
       course_h: "Percurso",
-      course_p: "16 km de natureza, aventura e paisagens deslumbrantes. Um percurso único, que podes fazer a caminhar ou a correr, ao teu ritmo e desfrutando de cada momento.",
+      course_p: "17 km de natureza, aventura e paisagens deslumbrantes. Um percurso único, que podes fazer a caminhar ou a correr, ao teu ritmo e desfrutando de cada momento.",
       info_h: "Informações",
       dt_date: "Data", dd_date: "27 de fevereiro", dt_time: "Hora", dd_time: "9h00",
       dt_start: "Partida", dt_place: "Local da prova", dt_course: "Percurso",
-      dd_course: "16 km, percurso único. Podes fazê-lo em modo caminhada ou a correr.",
+      dd_course: "17 km, percurso único. Podes fazê-lo em modo caminhada ou a correr.",
       reg_h: "Inscrição",
       reg_lead: "Estás pronta para fazer parte desta aventura?",
       reg_p1: "Junta-te a nós para uma manhã diferente, rodeada de natureza, boa energia e mulheres incríveis!",
@@ -309,7 +346,7 @@
       check_again: "Verificar outra vez",
       canceled_text: "O pagamento não foi concluído. A inscrição {code} está registada, mas só fica confirmada depois de pagares.",
       retry_email: "Email usado na inscrição", retry_btn: "Pagar agora",
-      contact_h: "Contactos", contact_lead: "Tens alguma dúvida? Estamos aqui para ajudar!", contact_p: "Se precisas de mais informações sobre o percurso, inscrições ou qualquer outro detalhe da prova, entra em contacto connosco. Será um gosto ajudar-te a fazer parte desta aventura!", contact_social: "Segue-nos também nas redes sociais e acompanha todas as novidades das Atlânticas.", org_by: "Organização:", f_bib: "Nome no dorsal", f_bib_help: "O nome que queres ver impresso no teu dorsal (máximo 20 caracteres).", lk_bib: "Nome no dorsal", nav_lookup: "A minha inscrição", lk_h: "A minha inscrição", lk_intro: "Já te inscreveste? Escreve o código de inscrição e o email que usaste para ver o estado da tua inscrição.", lk_code: "Código de inscrição", lk_email: "Email", lk_btn: "Consultar", lk_notfound: "Não encontrámos nenhuma inscrição com estes dados. Confirma o código e o email.", lk_state: "Estado", lk_cat: "Escalão", lk_method: "Pagamento", state_pendente: "Pendente de pagamento", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Cartão ou MB WAY", m_transfer: "Transferência bancária", lk_paid: "A tua inscrição está confirmada. Guarda o teu código.", lk_cancelled: "Esta inscrição foi anulada. Se achas que é um erro, contacta a organização.", lk_pending_online: "Ainda falta o pagamento. Podes pagar agora com cartão ou MB WAY.", lk_pending_transfer: "Ainda não confirmámos a transferência. Faz a transferência de {amount} até {deadline}, indicando o código {code} na descrição.", lk_pay_btn: "Pagar agora com cartão ou MB WAY",
+      contact_h: "Contactos", contact_lead: "Tens alguma dúvida? Estamos aqui para ajudar!", contact_p: "Se precisas de mais informações sobre o percurso, inscrições ou qualquer outro detalhe da prova, entra em contacto connosco. Será um gosto ajudar-te a fazer parte desta aventura!", contact_social: "Segue-nos também nas redes sociais e acompanha todas as novidades das Atlânticas.", org_by: "Organização:", map_title: "Mapa do percurso: da Portela a Machico", map_start: "Partida", map_end: "Meta", prof_title: "Perfil de altitude", prof_x: "Distância (km)", prof_y: "Altitude (m)", gpx_dl: "Descarregar o percurso (GPX)", f_bib: "Nome no dorsal", f_bib_help: "O nome que queres ver impresso no teu dorsal (máximo 20 caracteres).", lk_bib: "Nome no dorsal", nav_lookup: "A minha inscrição", lk_h: "A minha inscrição", lk_intro: "Já te inscreveste? Escreve o código de inscrição e o email que usaste para ver o estado da tua inscrição.", lk_code: "Código de inscrição", lk_email: "Email", lk_btn: "Consultar", lk_notfound: "Não encontrámos nenhuma inscrição com estes dados. Confirma o código e o email.", lk_state: "Estado", lk_cat: "Escalão", lk_method: "Pagamento", state_pendente: "Pendente de pagamento", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Cartão ou MB WAY", m_transfer: "Transferência bancária", lk_paid: "A tua inscrição está confirmada. Guarda o teu código.", lk_cancelled: "Esta inscrição foi anulada. Se achas que é um erro, contacta a organização.", lk_pending_online: "Ainda falta o pagamento. Podes pagar agora com cartão ou MB WAY.", lk_pending_transfer: "Ainda não confirmámos a transferência. Faz a transferência de {amount} até {deadline}, indicando o código {code} na descrição.", lk_pay_btn: "Pagar agora com cartão ou MB WAY",
       contact_tbc: "Redes sociais a confirmar", foot: "Corrida de mulheres."
     },
     es: {
@@ -317,7 +354,7 @@
       desc: "Carrera de mujeres Atlânticas, 2.ª edición. Información, recorrido e inscripción.",
       nav_about: "Acerca de", nav_info: "Información", nav_reg: "Inscripción", nav_contact: "Contacto",
       edition: "2.ª Edición",
-      lead: "Una carrera solo para mujeres, en Madeira. 16 km para caminar o correr, el 27 de febrero.",
+      lead: "Una carrera solo para mujeres, en Madeira. 17 km para caminar o correr, el 27 de febrero.",
       cta: "Quiero inscribirme",
       about_h: "Sobre la carrera",
       about_p1: "Un recorrido, muchas mujeres y una experiencia para recordar.",
@@ -325,11 +362,11 @@
       about_p3: "No importan la edad, la experiencia ni la velocidad. Lo que importa es participar, disfrutar de los paisajes, compartir sonrisas y celebrar la energía femenina en plena naturaleza.",
       about_p4: "Ven a formar parte de esta aventura. ¡El camino es nuestro!",
       course_h: "Recorrido",
-      course_p: "16 km de naturaleza, aventura y paisajes deslumbrantes. Un recorrido único, que puedes hacer caminando o corriendo, a tu ritmo y disfrutando de cada momento.",
+      course_p: "17 km de naturaleza, aventura y paisajes deslumbrantes. Un recorrido único, que puedes hacer caminando o corriendo, a tu ritmo y disfrutando de cada momento.",
       info_h: "Información",
       dt_date: "Fecha", dd_date: "27 de febrero", dt_time: "Hora", dd_time: "9:00",
       dt_start: "Salida", dt_place: "Lugar de la carrera", dt_course: "Recorrido",
-      dd_course: "16 km, recorrido único. Puedes hacerlo caminando o corriendo.",
+      dd_course: "17 km, recorrido único. Puedes hacerlo caminando o corriendo.",
       reg_h: "Inscripción",
       reg_lead: "¿Estás lista para formar parte de esta aventura?",
       reg_p1: "¡Únete a nosotras para una mañana diferente, rodeada de naturaleza, buena energía y mujeres increíbles!",
@@ -364,7 +401,7 @@
       check_again: "Comprobar otra vez",
       canceled_text: "El pago no se completó. La inscripción {code} está registrada, pero solo queda confirmada cuando pagues.",
       retry_email: "Correo usado en la inscripción", retry_btn: "Pagar ahora",
-      contact_h: "Contacto", contact_lead: "¿Tienes alguna duda? ¡Estamos aquí para ayudarte!", contact_p: "Si necesitas más información sobre el recorrido, las inscripciones o cualquier otro detalle de la carrera, ponte en contacto con nosotras. ¡Será un placer ayudarte a formar parte de esta aventura!", contact_social: "Síguenos también en las redes sociales y descubre todas las novedades de las Atlânticas.", org_by: "Organización:", f_bib: "Nombre en el dorsal", f_bib_help: "El nombre que quieres que aparezca impreso en tu dorsal (máximo 20 caracteres).", lk_bib: "Nombre en el dorsal", nav_lookup: "Mi inscripción", lk_h: "Mi inscripción", lk_intro: "¿Ya te has inscrito? Escribe el código de inscripción y el correo que usaste para ver el estado de tu inscripción.", lk_code: "Código de inscripción", lk_email: "Correo electrónico", lk_btn: "Consultar", lk_notfound: "No hemos encontrado ninguna inscripción con estos datos. Comprueba el código y el correo.", lk_state: "Estado", lk_cat: "Categoría", lk_method: "Pago", state_pendente: "Pendiente de pago", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Tarjeta o MB WAY", m_transfer: "Transferencia bancaria", lk_paid: "Tu inscripción está confirmada. Guarda tu código.", lk_cancelled: "Esta inscripción ha sido anulada. Si crees que es un error, contacta con la organización.", lk_pending_online: "Aún falta el pago. Puedes pagar ahora con tarjeta o MB WAY.", lk_pending_transfer: "Aún no hemos confirmado la transferencia. Haz la transferencia de {amount} antes del {deadline}, indicando el código {code} en el concepto.", lk_pay_btn: "Pagar ahora con tarjeta o MB WAY",
+      contact_h: "Contacto", contact_lead: "¿Tienes alguna duda? ¡Estamos aquí para ayudarte!", contact_p: "Si necesitas más información sobre el recorrido, las inscripciones o cualquier otro detalle de la carrera, ponte en contacto con nosotras. ¡Será un placer ayudarte a formar parte de esta aventura!", contact_social: "Síguenos también en las redes sociales y descubre todas las novedades de las Atlânticas.", org_by: "Organización:", map_title: "Mapa del recorrido: de Portela a Machico", map_start: "Salida", map_end: "Meta", prof_title: "Perfil de altitud", prof_x: "Distancia (km)", prof_y: "Altitud (m)", gpx_dl: "Descargar el recorrido (GPX)", f_bib: "Nombre en el dorsal", f_bib_help: "El nombre que quieres que aparezca impreso en tu dorsal (máximo 20 caracteres).", lk_bib: "Nombre en el dorsal", nav_lookup: "Mi inscripción", lk_h: "Mi inscripción", lk_intro: "¿Ya te has inscrito? Escribe el código de inscripción y el correo que usaste para ver el estado de tu inscripción.", lk_code: "Código de inscripción", lk_email: "Correo electrónico", lk_btn: "Consultar", lk_notfound: "No hemos encontrado ninguna inscripción con estos datos. Comprueba el código y el correo.", lk_state: "Estado", lk_cat: "Categoría", lk_method: "Pago", state_pendente: "Pendiente de pago", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Tarjeta o MB WAY", m_transfer: "Transferencia bancaria", lk_paid: "Tu inscripción está confirmada. Guarda tu código.", lk_cancelled: "Esta inscripción ha sido anulada. Si crees que es un error, contacta con la organización.", lk_pending_online: "Aún falta el pago. Puedes pagar ahora con tarjeta o MB WAY.", lk_pending_transfer: "Aún no hemos confirmado la transferencia. Haz la transferencia de {amount} antes del {deadline}, indicando el código {code} en el concepto.", lk_pay_btn: "Pagar ahora con tarjeta o MB WAY",
       contact_tbc: "Redes sociales por confirmar", foot: "Carrera de mujeres."
     },
     en: {
@@ -372,7 +409,7 @@
       desc: "Atlânticas women's race, 2nd edition. Information, course and registration.",
       nav_about: "About", nav_info: "Information", nav_reg: "Registration", nav_contact: "Contact",
       edition: "2nd Edition",
-      lead: "A women-only race in Madeira. 16 km to walk or run, on 27 February.",
+      lead: "A women-only race in Madeira. 17 km to walk or run, on 27 February.",
       cta: "I want to register",
       about_h: "About the race",
       about_p1: "One course, many women and an experience to remember!",
@@ -380,11 +417,11 @@
       about_p3: "Age, experience and speed do not matter. What matters is taking part, enjoying the scenery, sharing smiles and celebrating feminine energy in the heart of nature.",
       about_p4: "Come and be part of this adventure. The path is ours!",
       course_h: "Course",
-      course_p: "16 km of nature, adventure and breathtaking scenery. A single course that you can walk or run, at your own pace, enjoying every moment.",
+      course_p: "17 km of nature, adventure and breathtaking scenery. A single course that you can walk or run, at your own pace, enjoying every moment.",
       info_h: "Information",
       dt_date: "Date", dd_date: "27 February", dt_time: "Time", dd_time: "9:00 am",
       dt_start: "Start", dt_place: "Race location", dt_course: "Course",
-      dd_course: "16 km, a single course. You can walk it or run it.",
+      dd_course: "17 km, a single course. You can walk it or run it.",
       reg_h: "Registration",
       reg_lead: "Are you ready to be part of this adventure?",
       reg_p1: "Join us for a different kind of morning, surrounded by nature, good energy and amazing women!",
@@ -419,7 +456,7 @@
       check_again: "Check again",
       canceled_text: "The payment was not completed. Registration {code} is recorded, but it is only confirmed once you pay.",
       retry_email: "Email used in the registration", retry_btn: "Pay now",
-      contact_h: "Contact", contact_lead: "Any questions? We are here to help!", contact_p: "If you need more information about the course, registration or any other detail of the race, get in touch. We would be glad to help you be part of this adventure!", contact_social: "Follow us on social media too and keep up with all the news from Atlânticas.", org_by: "Organised by:", f_bib: "Name on bib", f_bib_help: "The name you want printed on your bib (maximum 20 characters).", lk_bib: "Name on bib", nav_lookup: "My registration", lk_h: "My registration", lk_intro: "Already registered? Enter your registration code and the email you used to see your registration status.", lk_code: "Registration code", lk_email: "Email", lk_btn: "Check", lk_notfound: "We could not find a registration with these details. Please check the code and email.", lk_state: "Status", lk_cat: "Category", lk_method: "Payment", state_pendente: "Payment pending", state_paga: "Confirmed", state_anulada: "Cancelled", m_online: "Card or MB WAY", m_transfer: "Bank transfer", lk_paid: "Your registration is confirmed. Please keep your code.", lk_cancelled: "This registration has been cancelled. If you think this is a mistake, contact the organisation.", lk_pending_online: "Payment is still missing. You can pay now by card or MB WAY.", lk_pending_transfer: "We have not confirmed the transfer yet. Please transfer {amount} by {deadline}, putting the code {code} in the description.", lk_pay_btn: "Pay now by card or MB WAY",
+      contact_h: "Contact", contact_lead: "Any questions? We are here to help!", contact_p: "If you need more information about the course, registration or any other detail of the race, get in touch. We would be glad to help you be part of this adventure!", contact_social: "Follow us on social media too and keep up with all the news from Atlânticas.", org_by: "Organised by:", map_title: "Route map: from Portela to Machico", map_start: "Start", map_end: "Finish", prof_title: "Elevation profile", prof_x: "Distance (km)", prof_y: "Elevation (m)", gpx_dl: "Download the route (GPX)", f_bib: "Name on bib", f_bib_help: "The name you want printed on your bib (maximum 20 characters).", lk_bib: "Name on bib", nav_lookup: "My registration", lk_h: "My registration", lk_intro: "Already registered? Enter your registration code and the email you used to see your registration status.", lk_code: "Registration code", lk_email: "Email", lk_btn: "Check", lk_notfound: "We could not find a registration with these details. Please check the code and email.", lk_state: "Status", lk_cat: "Category", lk_method: "Payment", state_pendente: "Payment pending", state_paga: "Confirmed", state_anulada: "Cancelled", m_online: "Card or MB WAY", m_transfer: "Bank transfer", lk_paid: "Your registration is confirmed. Please keep your code.", lk_cancelled: "This registration has been cancelled. If you think this is a mistake, contact the organisation.", lk_pending_online: "Payment is still missing. You can pay now by card or MB WAY.", lk_pending_transfer: "We have not confirmed the transfer yet. Please transfer {amount} by {deadline}, putting the code {code} in the description.", lk_pay_btn: "Pay now by card or MB WAY",
       contact_tbc: "Social media to be confirmed", foot: "Women's race."
     }
   };
