@@ -10,6 +10,7 @@
 <meta property="og:description" content="17 km para caminhar ou correr, a 27 de fevereiro de 2027, da Portela a Machico. Inscrições abertas.">
 <meta property="og:locale" content="pt_PT">
 <meta name="theme-color" content="#0A2540">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -63,6 +64,14 @@
   }
   .tbc { background: var(--sun); padding: 0 0.3rem; border-radius: 0.2rem; }
 
+  /* Formulário: no telemóvel só abre ao clicar em "Inscrever-me" */
+  #reg-open { display: none; margin-bottom: 0.5rem; }
+  #reg-open[hidden] { display: none !important; }
+  @media (max-width: 40rem) {
+    #reg-open { display: inline-block; }
+    #reg-form.collapsed { display: none; }
+  }
+
   /* Formulário */
   form { display: grid; gap: 1.1rem; max-width: 40rem; }
   .row2 { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
@@ -86,6 +95,12 @@
   .panel dt { font-weight: 600; margin-top: 0.5rem; }
   .inline { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: end; margin-top: 0.75rem; }
   .inline > div { flex: 1 1 14rem; }
+
+  /* Percurso: mapa interativo */
+  #route-map { height: 26rem; max-width: 100%; border: 2px solid var(--navy); border-radius: 0.4rem; position: relative; z-index: 0; isolation: isolate; background: #cfd8dc; }
+  #route-map[hidden] { display: none; }
+  .kmpin { width: 22px; height: 22px; line-height: 18px; text-align: center; background: #fff; border: 2px solid #0A2540; border-radius: 50%; font: 600 11px/18px var(--body); color: #0A2540; }
+  .leaflet-container { font-family: var(--body); }
 
   /* Percurso: mapa e perfil */
   figure.route { margin: 1.5rem 0; max-width: 46rem; }
@@ -123,7 +138,7 @@
     <h1>Atlânticas</h1>
     <span class="edicao" data-i18n="edition">2ª Edição</span>
     <p class="lead" data-i18n="lead">Uma corrida só de mulheres, na Madeira. 17 km para caminhar ou correr, a 27 de fevereiro.</p>
-    <a class="btn" href="#inscricao" data-i18n="cta">Quero inscrever-me</a>
+    <a class="btn" id="cta-hero" href="#inscricao" data-i18n="cta">Quero inscrever-me</a>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#EAF2F4" d="M0,64 C180,110 360,10 540,48 C720,86 900,118 1080,70 C1240,28 1340,40 1440,66 L1440,120 L0,120 Z"/>
@@ -144,7 +159,8 @@
     <p data-i18n="course_p">17 km de natureza, aventura e paisagens deslumbrantes. Um percurso único, que podes fazer a caminhar ou a correr, ao teu ritmo e desfrutando de cada momento.</p>
     <figure class="route">
       <h3 data-i18n="map_title">Mapa do percurso: da Portela a Machico</h3>
-    <svg class="rsvg" viewBox="0 0 800 430" role="img" aria-labelledby="map-t">
+    <div id="route-map" hidden></div>
+    <svg id="route-svg" class="rsvg" viewBox="0 0 800 430" role="img" aria-labelledby="map-t">
       <title id="map-t" data-i18n="map_title">Mapa do percurso: da Portela a Machico</title>
       <path d="M153.0 121.6 L160.3 114.5 L167.0 118.1 L170.0 116.0 L171.7 117.6 L176.1 117.1 L181.8 125.6 L188.0 129.5 L191.2 129.8 L193.3 133.0 L201.9 138.9 L207.1 140.6 L214.1 138.8 L216.1 130.2 L222.5 135.6 L228.3 135.9 L233.5 129.4 L231.4 123.8 L237.9 125.6 L241.8 121.5 L240.3 113.1 L245.2 109.8 L246.7 104.7 L271.9 97.5 L277.4 91.5 L275.0 89.1 L274.6 85.2 L278.5 79.0 L285.1 75.6 L288.0 70.1 L300.8 67.9 L303.4 65.7 L308.3 67.1 L309.3 62.3 L311.7 59.7 L313.5 46.4 L318.2 43.8 L323.0 44.4 L329.6 40.0 L335.4 42.0 L334.5 54.6 L336.5 57.4 L342.4 51.9 L348.8 55.1 L351.4 46.3 L356.4 44.9 L359.7 41.2 L367.7 43.1 L368.2 44.4 L365.0 46.6 L364.7 50.6 L366.8 55.5 L366.3 67.0 L368.1 63.4 L374.3 57.6 L385.0 55.6 L387.2 51.4 L392.2 58.7 L399.7 57.8 L400.1 60.0 L397.6 64.8 L386.2 70.8 L387.1 76.0 L393.9 78.4 L396.4 77.5 L400.7 80.7 L391.8 93.2 L390.9 100.5 L385.6 106.5 L396.3 106.4 L408.9 91.3 L418.5 94.8 L421.2 89.1 L427.7 92.4 L433.5 89.1 L437.4 91.1 L443.2 87.7 L441.7 82.4 L433.1 74.9 L437.7 65.6 L435.3 62.6 L435.6 58.3 L433.1 55.3 L434.0 54.1 L442.3 55.0 L445.0 48.7 L448.0 48.8 L451.7 58.3 L454.4 57.4 L457.6 53.0 L463.1 61.2 L466.4 63.6 L468.4 62.7 L470.7 56.1 L473.8 54.9 L477.2 61.7 L482.1 61.1 L485.3 64.4 L484.0 67.5 L485.0 70.8 L492.5 74.1 L498.9 67.7 L498.4 64.9 L500.9 66.4 L501.5 63.4 L502.0 64.6 L503.2 62.6 L513.5 57.5 L528.1 55.7 L530.7 52.2 L539.4 52.5 L542.0 46.3 L544.7 44.6 L553.5 43.3 L558.5 45.4 L568.3 58.4 L573.2 56.2 L575.2 61.3 L573.1 68.0 L578.1 70.4 L568.2 77.7 L569.8 81.1 L569.4 85.5 L573.2 91.1 L564.6 90.5 L557.0 99.7 L557.4 104.9 L553.6 107.4 L550.8 126.6 L552.6 137.9 L551.4 140.8 L552.0 146.0 L548.9 160.7 L562.5 154.8 L561.4 160.1 L556.2 165.3 L553.7 172.5 L559.6 177.1 L555.9 181.5 L560.5 185.8 L550.9 189.3 L551.3 193.1 L555.1 199.1 L547.1 202.4 L550.2 207.3 L549.4 219.8 L553.6 225.5 L557.0 226.6 L561.6 225.2 L576.6 225.7 L583.7 223.8 L591.5 225.8 L593.5 229.2 L590.0 237.1 L586.1 240.8 L590.3 243.9 L589.8 248.8 L591.3 249.9 L596.4 247.9 L602.2 239.0 L605.6 237.5 L608.9 238.4 L613.0 243.1 L620.3 245.4 L623.8 250.2 L622.6 251.3 L626.7 257.7 L624.1 263.2 L623.6 269.1 L619.2 271.8 L616.2 276.4 L619.2 283.0 L618.7 286.6 L615.1 292.0 L623.5 287.6 L626.1 288.6 L618.4 311.8 L613.8 317.3 L615.7 322.7 L627.3 332.7 L629.5 338.0 L628.4 346.9 L638.3 355.2 L636.1 356.9 L634.9 361.7 L635.4 368.4 L647.0 369.9" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M153.0 121.6 L160.3 114.5 L167.0 118.1 L170.0 116.0 L171.7 117.6 L176.1 117.1 L181.8 125.6 L188.0 129.5 L191.2 129.8 L193.3 133.0 L201.9 138.9 L207.1 140.6 L214.1 138.8 L216.1 130.2 L222.5 135.6 L228.3 135.9 L233.5 129.4 L231.4 123.8 L237.9 125.6 L241.8 121.5 L240.3 113.1 L245.2 109.8 L246.7 104.7 L271.9 97.5 L277.4 91.5 L275.0 89.1 L274.6 85.2 L278.5 79.0 L285.1 75.6 L288.0 70.1 L300.8 67.9 L303.4 65.7 L308.3 67.1 L309.3 62.3 L311.7 59.7 L313.5 46.4 L318.2 43.8 L323.0 44.4 L329.6 40.0 L335.4 42.0 L334.5 54.6 L336.5 57.4 L342.4 51.9 L348.8 55.1 L351.4 46.3 L356.4 44.9 L359.7 41.2 L367.7 43.1 L368.2 44.4 L365.0 46.6 L364.7 50.6 L366.8 55.5 L366.3 67.0 L368.1 63.4 L374.3 57.6 L385.0 55.6 L387.2 51.4 L392.2 58.7 L399.7 57.8 L400.1 60.0 L397.6 64.8 L386.2 70.8 L387.1 76.0 L393.9 78.4 L396.4 77.5 L400.7 80.7 L391.8 93.2 L390.9 100.5 L385.6 106.5 L396.3 106.4 L408.9 91.3 L418.5 94.8 L421.2 89.1 L427.7 92.4 L433.5 89.1 L437.4 91.1 L443.2 87.7 L441.7 82.4 L433.1 74.9 L437.7 65.6 L435.3 62.6 L435.6 58.3 L433.1 55.3 L434.0 54.1 L442.3 55.0 L445.0 48.7 L448.0 48.8 L451.7 58.3 L454.4 57.4 L457.6 53.0 L463.1 61.2 L466.4 63.6 L468.4 62.7 L470.7 56.1 L473.8 54.9 L477.2 61.7 L482.1 61.1 L485.3 64.4 L484.0 67.5 L485.0 70.8 L492.5 74.1 L498.9 67.7 L498.4 64.9 L500.9 66.4 L501.5 63.4 L502.0 64.6 L503.2 62.6 L513.5 57.5 L528.1 55.7 L530.7 52.2 L539.4 52.5 L542.0 46.3 L544.7 44.6 L553.5 43.3 L558.5 45.4 L568.3 58.4 L573.2 56.2 L575.2 61.3 L573.1 68.0 L578.1 70.4 L568.2 77.7 L569.8 81.1 L569.4 85.5 L573.2 91.1 L564.6 90.5 L557.0 99.7 L557.4 104.9 L553.6 107.4 L550.8 126.6 L552.6 137.9 L551.4 140.8 L552.0 146.0 L548.9 160.7 L562.5 154.8 L561.4 160.1 L556.2 165.3 L553.7 172.5 L559.6 177.1 L555.9 181.5 L560.5 185.8 L550.9 189.3 L551.3 193.1 L555.1 199.1 L547.1 202.4 L550.2 207.3 L549.4 219.8 L553.6 225.5 L557.0 226.6 L561.6 225.2 L576.6 225.7 L583.7 223.8 L591.5 225.8 L593.5 229.2 L590.0 237.1 L586.1 240.8 L590.3 243.9 L589.8 248.8 L591.3 249.9 L596.4 247.9 L602.2 239.0 L605.6 237.5 L608.9 238.4 L613.0 243.1 L620.3 245.4 L623.8 250.2 L622.6 251.3 L626.7 257.7 L624.1 263.2 L623.6 269.1 L619.2 271.8 L616.2 276.4 L619.2 283.0 L618.7 286.6 L615.1 292.0 L623.5 287.6 L626.1 288.6 L618.4 311.8 L613.8 317.3 L615.7 322.7 L627.3 332.7 L629.5 338.0 L628.4 346.9 L638.3 355.2 L636.1 356.9 L634.9 361.7 L635.4 368.4 L647.0 369.9" fill="none" stroke="#D6246E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -193,7 +209,9 @@
 
     <div id="reg-result" aria-live="polite"></div>
 
-    <form id="reg-form" novalidate>
+    <button type="button" class="btn" id="reg-open" data-i18n="reg_open">Inscrever-me</button>
+
+    <form id="reg-form" class="collapsed" novalidate>
       <div>
         <label for="f-name" data-i18n="f_name">Nome completo</label>
         <input type="text" id="f-name" name="name" autocomplete="name" maxlength="120" required>
@@ -284,6 +302,7 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function () {
   /* ====== CONFIGURAÇÃO (substituir) ====== */
@@ -348,7 +367,7 @@
       check_again: "Verificar outra vez",
       canceled_text: "O pagamento não foi concluído. A inscrição {code} está registada, mas só fica confirmada depois de pagares.",
       retry_email: "Email usado na inscrição", retry_btn: "Pagar agora",
-      contact_h: "Contactos", contact_lead: "Tens alguma dúvida? Estamos aqui para ajudar!", contact_p: "Se precisas de mais informações sobre o percurso, inscrições ou qualquer outro detalhe da prova, entra em contacto connosco. Será um gosto ajudar-te a fazer parte desta aventura!", contact_social: "Segue-nos também nas redes sociais e acompanha todas as novidades das Atlânticas.", org_by: "Organização:", reg_doc: "Ler o regulamento (PDF)", map_title: "Mapa do percurso: da Portela a Machico", map_start: "Partida", map_end: "Meta", prof_title: "Perfil de altitude", prof_x: "Distância (km)", prof_y: "Altitude (m)", gpx_dl: "Descarregar o percurso (GPX)", f_bib: "Nome no dorsal", f_bib_help: "O nome que queres ver impresso no teu dorsal (máximo 20 caracteres).", lk_bib: "Nome no dorsal", nav_lookup: "A minha inscrição", lk_h: "A minha inscrição", lk_intro: "Já te inscreveste? Escreve o código de inscrição e o email que usaste para ver o estado da tua inscrição.", lk_code: "Código de inscrição", lk_email: "Email", lk_btn: "Consultar", lk_notfound: "Não encontrámos nenhuma inscrição com estes dados. Confirma o código e o email.", lk_state: "Estado", lk_cat: "Escalão", lk_method: "Pagamento", state_pendente: "Pendente de pagamento", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Cartão ou MB WAY", m_transfer: "Transferência bancária", lk_paid: "A tua inscrição está confirmada. Guarda o teu código.", lk_cancelled: "Esta inscrição foi anulada. Se achas que é um erro, contacta a organização.", lk_pending_online: "Ainda falta o pagamento. Podes pagar agora com cartão ou MB WAY.", lk_pending_transfer: "Ainda não confirmámos a transferência. Faz a transferência de {amount} até {deadline}, indicando o código {code} na descrição.", lk_pay_btn: "Pagar agora com cartão ou MB WAY",
+      contact_h: "Contactos", contact_lead: "Tens alguma dúvida? Estamos aqui para ajudar!", contact_p: "Se precisas de mais informações sobre o percurso, inscrições ou qualquer outro detalhe da prova, entra em contacto connosco. Será um gosto ajudar-te a fazer parte desta aventura!", contact_social: "Segue-nos também nas redes sociais e acompanha todas as novidades das Atlânticas.", org_by: "Organização:", reg_open: "Inscrever-me", lyr_sat: "Satélite", lyr_topo: "Relevo", lyr_map: "Mapa", reg_doc: "Ler o regulamento (PDF)", map_title: "Mapa do percurso: da Portela a Machico", map_start: "Partida", map_end: "Meta", prof_title: "Perfil de altitude", prof_x: "Distância (km)", prof_y: "Altitude (m)", gpx_dl: "Descarregar o percurso (GPX)", f_bib: "Nome no dorsal", f_bib_help: "O nome que queres ver impresso no teu dorsal (máximo 20 caracteres).", lk_bib: "Nome no dorsal", nav_lookup: "A minha inscrição", lk_h: "A minha inscrição", lk_intro: "Já te inscreveste? Escreve o código de inscrição e o email que usaste para ver o estado da tua inscrição.", lk_code: "Código de inscrição", lk_email: "Email", lk_btn: "Consultar", lk_notfound: "Não encontrámos nenhuma inscrição com estes dados. Confirma o código e o email.", lk_state: "Estado", lk_cat: "Escalão", lk_method: "Pagamento", state_pendente: "Pendente de pagamento", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Cartão ou MB WAY", m_transfer: "Transferência bancária", lk_paid: "A tua inscrição está confirmada. Guarda o teu código.", lk_cancelled: "Esta inscrição foi anulada. Se achas que é um erro, contacta a organização.", lk_pending_online: "Ainda falta o pagamento. Podes pagar agora com cartão ou MB WAY.", lk_pending_transfer: "Ainda não confirmámos a transferência. Faz a transferência de {amount} até {deadline}, indicando o código {code} na descrição.", lk_pay_btn: "Pagar agora com cartão ou MB WAY",
       contact_tbc: "Redes sociais a confirmar", foot: "Corrida de mulheres."
     },
     es: {
@@ -403,7 +422,7 @@
       check_again: "Comprobar otra vez",
       canceled_text: "El pago no se completó. La inscripción {code} está registrada, pero solo queda confirmada cuando pagues.",
       retry_email: "Correo usado en la inscripción", retry_btn: "Pagar ahora",
-      contact_h: "Contacto", contact_lead: "¿Tienes alguna duda? ¡Estamos aquí para ayudarte!", contact_p: "Si necesitas más información sobre el recorrido, las inscripciones o cualquier otro detalle de la carrera, ponte en contacto con nosotras. ¡Será un placer ayudarte a formar parte de esta aventura!", contact_social: "Síguenos también en las redes sociales y descubre todas las novedades de las Atlânticas.", org_by: "Organización:", reg_doc: "Leer el reglamento (PDF)", map_title: "Mapa del recorrido: de Portela a Machico", map_start: "Salida", map_end: "Meta", prof_title: "Perfil de altitud", prof_x: "Distancia (km)", prof_y: "Altitud (m)", gpx_dl: "Descargar el recorrido (GPX)", f_bib: "Nombre en el dorsal", f_bib_help: "El nombre que quieres que aparezca impreso en tu dorsal (máximo 20 caracteres).", lk_bib: "Nombre en el dorsal", nav_lookup: "Mi inscripción", lk_h: "Mi inscripción", lk_intro: "¿Ya te has inscrito? Escribe el código de inscripción y el correo que usaste para ver el estado de tu inscripción.", lk_code: "Código de inscripción", lk_email: "Correo electrónico", lk_btn: "Consultar", lk_notfound: "No hemos encontrado ninguna inscripción con estos datos. Comprueba el código y el correo.", lk_state: "Estado", lk_cat: "Categoría", lk_method: "Pago", state_pendente: "Pendiente de pago", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Tarjeta o MB WAY", m_transfer: "Transferencia bancaria", lk_paid: "Tu inscripción está confirmada. Guarda tu código.", lk_cancelled: "Esta inscripción ha sido anulada. Si crees que es un error, contacta con la organización.", lk_pending_online: "Aún falta el pago. Puedes pagar ahora con tarjeta o MB WAY.", lk_pending_transfer: "Aún no hemos confirmado la transferencia. Haz la transferencia de {amount} antes del {deadline}, indicando el código {code} en el concepto.", lk_pay_btn: "Pagar ahora con tarjeta o MB WAY",
+      contact_h: "Contacto", contact_lead: "¿Tienes alguna duda? ¡Estamos aquí para ayudarte!", contact_p: "Si necesitas más información sobre el recorrido, las inscripciones o cualquier otro detalle de la carrera, ponte en contacto con nosotras. ¡Será un placer ayudarte a formar parte de esta aventura!", contact_social: "Síguenos también en las redes sociales y descubre todas las novedades de las Atlânticas.", org_by: "Organización:", reg_open: "Inscribirme", lyr_sat: "Satélite", lyr_topo: "Relieve", lyr_map: "Mapa", reg_doc: "Leer el reglamento (PDF)", map_title: "Mapa del recorrido: de Portela a Machico", map_start: "Salida", map_end: "Meta", prof_title: "Perfil de altitud", prof_x: "Distancia (km)", prof_y: "Altitud (m)", gpx_dl: "Descargar el recorrido (GPX)", f_bib: "Nombre en el dorsal", f_bib_help: "El nombre que quieres que aparezca impreso en tu dorsal (máximo 20 caracteres).", lk_bib: "Nombre en el dorsal", nav_lookup: "Mi inscripción", lk_h: "Mi inscripción", lk_intro: "¿Ya te has inscrito? Escribe el código de inscripción y el correo que usaste para ver el estado de tu inscripción.", lk_code: "Código de inscripción", lk_email: "Correo electrónico", lk_btn: "Consultar", lk_notfound: "No hemos encontrado ninguna inscripción con estos datos. Comprueba el código y el correo.", lk_state: "Estado", lk_cat: "Categoría", lk_method: "Pago", state_pendente: "Pendiente de pago", state_paga: "Confirmada", state_anulada: "Anulada", m_online: "Tarjeta o MB WAY", m_transfer: "Transferencia bancaria", lk_paid: "Tu inscripción está confirmada. Guarda tu código.", lk_cancelled: "Esta inscripción ha sido anulada. Si crees que es un error, contacta con la organización.", lk_pending_online: "Aún falta el pago. Puedes pagar ahora con tarjeta o MB WAY.", lk_pending_transfer: "Aún no hemos confirmado la transferencia. Haz la transferencia de {amount} antes del {deadline}, indicando el código {code} en el concepto.", lk_pay_btn: "Pagar ahora con tarjeta o MB WAY",
       contact_tbc: "Redes sociales por confirmar", foot: "Carrera de mujeres."
     },
     en: {
@@ -458,7 +477,7 @@
       check_again: "Check again",
       canceled_text: "The payment was not completed. Registration {code} is recorded, but it is only confirmed once you pay.",
       retry_email: "Email used in the registration", retry_btn: "Pay now",
-      contact_h: "Contact", contact_lead: "Any questions? We are here to help!", contact_p: "If you need more information about the course, registration or any other detail of the race, get in touch. We would be glad to help you be part of this adventure!", contact_social: "Follow us on social media too and keep up with all the news from Atlânticas.", org_by: "Organised by:", reg_doc: "Read the regulations (PDF)", map_title: "Route map: from Portela to Machico", map_start: "Start", map_end: "Finish", prof_title: "Elevation profile", prof_x: "Distance (km)", prof_y: "Elevation (m)", gpx_dl: "Download the route (GPX)", f_bib: "Name on bib", f_bib_help: "The name you want printed on your bib (maximum 20 characters).", lk_bib: "Name on bib", nav_lookup: "My registration", lk_h: "My registration", lk_intro: "Already registered? Enter your registration code and the email you used to see your registration status.", lk_code: "Registration code", lk_email: "Email", lk_btn: "Check", lk_notfound: "We could not find a registration with these details. Please check the code and email.", lk_state: "Status", lk_cat: "Category", lk_method: "Payment", state_pendente: "Payment pending", state_paga: "Confirmed", state_anulada: "Cancelled", m_online: "Card or MB WAY", m_transfer: "Bank transfer", lk_paid: "Your registration is confirmed. Please keep your code.", lk_cancelled: "This registration has been cancelled. If you think this is a mistake, contact the organisation.", lk_pending_online: "Payment is still missing. You can pay now by card or MB WAY.", lk_pending_transfer: "We have not confirmed the transfer yet. Please transfer {amount} by {deadline}, putting the code {code} in the description.", lk_pay_btn: "Pay now by card or MB WAY",
+      contact_h: "Contact", contact_lead: "Any questions? We are here to help!", contact_p: "If you need more information about the course, registration or any other detail of the race, get in touch. We would be glad to help you be part of this adventure!", contact_social: "Follow us on social media too and keep up with all the news from Atlânticas.", org_by: "Organised by:", reg_open: "Register", lyr_sat: "Satellite", lyr_topo: "Terrain", lyr_map: "Map", reg_doc: "Read the regulations (PDF)", map_title: "Route map: from Portela to Machico", map_start: "Start", map_end: "Finish", prof_title: "Elevation profile", prof_x: "Distance (km)", prof_y: "Elevation (m)", gpx_dl: "Download the route (GPX)", f_bib: "Name on bib", f_bib_help: "The name you want printed on your bib (maximum 20 characters).", lk_bib: "Name on bib", nav_lookup: "My registration", lk_h: "My registration", lk_intro: "Already registered? Enter your registration code and the email you used to see your registration status.", lk_code: "Registration code", lk_email: "Email", lk_btn: "Check", lk_notfound: "We could not find a registration with these details. Please check the code and email.", lk_state: "Status", lk_cat: "Category", lk_method: "Payment", state_pendente: "Payment pending", state_paga: "Confirmed", state_anulada: "Cancelled", m_online: "Card or MB WAY", m_transfer: "Bank transfer", lk_paid: "Your registration is confirmed. Please keep your code.", lk_cancelled: "This registration has been cancelled. If you think this is a mistake, contact the organisation.", lk_pending_online: "Payment is still missing. You can pay now by card or MB WAY.", lk_pending_transfer: "We have not confirmed the transfer yet. Please transfer {amount} by {deadline}, putting the code {code} in the description.", lk_pay_btn: "Pay now by card or MB WAY",
       contact_tbc: "Social media to be confirmed", foot: "Women's race."
     }
   };
@@ -476,6 +495,15 @@
   var elMsg = document.getElementById("reg-msg");
   var elResult = document.getElementById("reg-result");
   var elSubmit = document.getElementById("f-submit");
+  var regOpen = document.getElementById("reg-open");
+  /* no telemóvel o formulário começa fechado e abre com o botão "Inscrever-me" */
+  function openForm() { form.classList.remove("collapsed"); regOpen.hidden = true; }
+  function hideForm() { form.style.display = "none"; regOpen.hidden = true; }
+  regOpen.addEventListener("click", function () {
+    openForm();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("cta-hero").addEventListener("click", openForm);
 
   /* aceita o código em minúsculas, com espaços ou sem hífen: K7M2QX9P -> K7M2-QX9P */
   function normCode(s) {
@@ -536,6 +564,7 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
     });
     buildLists();
+    mapTexts();
     try { localStorage.setItem("atlanticas-lang", l); } catch (e) {}
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
@@ -586,7 +615,7 @@
       dl.appendChild(dt); dl.appendChild(dd);
     });
     panel(t("ok_title"), [codeEl(r.code), para(t("tr_intro", { amount: AMOUNT[lang], deadline: DEADLINE[lang] })), dl, para(t("tr_ref", { code: r.code })), para(t("tr_after"))]);
-    form.style.display = "none";
+    hideForm();
   }
 
   function showRetry(code, intro) {
@@ -607,17 +636,17 @@
     });
     wrap.appendChild(box); wrap.appendChild(btn);
     panel(t("ok_title"), [codeEl(code), para(intro), wrap]);
-    form.style.display = "none";
+    hideForm();
   }
 
   function showPaid(code) {
     panel(t("paid_title"), [codeEl(code), para(t("paid_text"))]);
-    form.style.display = "none";
+    hideForm();
   }
 
   function verify(code, sid) {
     panel(t("ok_title"), [codeEl(code), para(t("checking"))]);
-    form.style.display = "none";
+    hideForm();
     if (!configured()) { showMsg(t("err_unconfigured"), true); return; }
     call({ action: "status", codigo: code, session_id: sid }).then(function (r) {
       if (r.ok && r.status === "paid") { showPaid(code); return; }
@@ -728,11 +757,58 @@
     }).catch(function () { b.disabled = false; lkMsg(t("err_server"), true); });
   });
 
+  /* ---- mapa interativo (Leaflet). Se não carregar, fica o mapa simples (SVG) ---- */
+  var TRACK = [[32.74678,-16.82623],[32.74681,-16.82615],[32.74708,-16.82599],[32.74716,-16.82576],[32.74748,-16.82546],[32.74758,-16.82526],[32.74717,-16.82437],[32.74741,-16.82397],[32.74722,-16.82375],[32.74728,-16.82316],[32.74724,-16.82302],[32.74712,-16.82293],[32.74681,-16.82287],[32.74662,-16.82259],[32.74633,-16.82241],[32.74588,-16.82158],[32.74585,-16.82116],[32.74549,-16.82087],[32.74517,-16.82018],[32.7449,-16.81989],[32.74483,-16.81974],[32.7448,-16.81947],[32.74464,-16.81905],[32.74475,-16.81877],[32.74473,-16.81837],[32.74484,-16.81812],[32.74506,-16.81794],[32.74539,-16.8179],[32.74565,-16.81795],[32.7458,-16.81785],[32.74577,-16.81771],[32.7452,-16.817],[32.74512,-16.81647],[32.74517,-16.81622],[32.74574,-16.81562],[32.74589,-16.81553],[32.746,-16.81555],[32.74636,-16.81586],[32.74653,-16.81582],[32.74657,-16.81558],[32.74637,-16.81524],[32.74632,-16.81496],[32.74679,-16.81444],[32.74716,-16.81445],[32.74773,-16.81463],[32.74778,-16.81436],[32.7481,-16.81399],[32.74831,-16.81388],[32.74861,-16.81386],[32.74868,-16.81379],[32.74886,-16.81327],[32.74898,-16.81235],[32.74937,-16.81132],[32.74934,-16.81089],[32.74949,-16.81043],[32.74991,-16.81005],[32.75016,-16.8097],[32.75023,-16.80971],[32.75043,-16.81002],[32.75063,-16.8101],[32.75087,-16.81008],[32.75157,-16.80955],[32.75195,-16.80868],[32.75244,-16.80844],[32.75256,-16.8083],[32.75287,-16.80698],[32.75279,-16.80671],[32.75281,-16.8066],[32.75306,-16.80625],[32.75306,-16.80608],[32.7529,-16.8056],[32.75344,-16.80547],[32.75374,-16.80514],[32.75427,-16.80504],[32.75478,-16.8051],[32.75523,-16.8049],[32.75543,-16.8046],[32.75553,-16.80429],[32.75546,-16.80365],[32.75595,-16.80277],[32.75573,-16.80199],[32.75524,-16.80191],[32.75431,-16.80212],[32.7541,-16.80202],[32.75399,-16.80185],[32.75404,-16.80167],[32.75461,-16.80107],[32.75448,-16.80065],[32.75423,-16.80038],[32.75426,-16.80022],[32.75491,-16.79987],[32.75515,-16.79982],[32.75525,-16.79987],[32.75537,-16.7997],[32.7554,-16.79921],[32.7556,-16.79903],[32.75563,-16.7989],[32.75582,-16.79877],[32.75583,-16.79857],[32.75567,-16.79819],[32.75567,-16.79788],[32.75561,-16.79771],[32.75556,-16.79763],[32.75546,-16.79764],[32.75521,-16.79806],[32.75477,-16.7981],[32.75459,-16.798],[32.75444,-16.79801],[32.75421,-16.79782],[32.75355,-16.79797],[32.75325,-16.79792],[32.75305,-16.79797],[32.75292,-16.79789],[32.75292,-16.79782],[32.75332,-16.79765],[32.75373,-16.797],[32.75389,-16.79695],[32.75397,-16.79682],[32.75412,-16.79616],[32.7542,-16.79541],[32.7543,-16.7953],[32.75467,-16.79512],[32.75449,-16.79506],[32.75414,-16.79462],[32.75384,-16.79445],[32.75384,-16.79404],[32.75401,-16.79353],[32.75395,-16.79346],[32.75371,-16.7934],[32.75364,-16.79355],[32.75345,-16.7936],[32.75327,-16.79377],[32.75316,-16.79373],[32.75311,-16.79394],[32.7529,-16.79422],[32.75258,-16.79488],[32.75249,-16.79524],[32.75216,-16.79527],[32.75191,-16.79513],[32.75181,-16.79495],[32.75181,-16.79468],[32.75163,-16.79423],[32.75174,-16.79389],[32.75163,-16.79362],[32.75149,-16.79354],[32.75137,-16.79333],[32.75123,-16.79355],[32.75077,-16.79379],[32.75066,-16.79403],[32.75015,-16.79423],[32.74996,-16.79451],[32.74964,-16.79455],[32.74955,-16.79447],[32.74915,-16.79462],[32.74895,-16.795],[32.74861,-16.79519],[32.74851,-16.79542],[32.74847,-16.79533],[32.74857,-16.79469],[32.74848,-16.79391],[32.74893,-16.79347],[32.74923,-16.79333],[32.74929,-16.79302],[32.74936,-16.79293],[32.74977,-16.7928],[32.75019,-16.79223],[32.75004,-16.79155],[32.74985,-16.7912],[32.74979,-16.79096],[32.74986,-16.79082],[32.75039,-16.7907],[32.75043,-16.79059],[32.7504,-16.7903],[32.75008,-16.78986],[32.75006,-16.78974],[32.75025,-16.78945],[32.75043,-16.78897],[32.75044,-16.78886],[32.75025,-16.78865],[32.75021,-16.78844],[32.75058,-16.78768],[32.75079,-16.78768],[32.75118,-16.78788],[32.75135,-16.78806],[32.75156,-16.78857],[32.75203,-16.78902],[32.75251,-16.78888],[32.75308,-16.78841],[32.75316,-16.78842],[32.75341,-16.78873],[32.7539,-16.78869],[32.75424,-16.78901],[32.75436,-16.78896],[32.75437,-16.7889],[32.75429,-16.78861],[32.75429,-16.78829],[32.75421,-16.78808],[32.75427,-16.7878],[32.7546,-16.78751],[32.75489,-16.78754],[32.75498,-16.78744],[32.75496,-16.78704],[32.75431,-16.78687],[32.75389,-16.78654],[32.75389,-16.78633],[32.75399,-16.78619],[32.75413,-16.78604],[32.75444,-16.78592],[32.75449,-16.78577],[32.75402,-16.78526],[32.75357,-16.78504],[32.7533,-16.78459],[32.7534,-16.78433],[32.75415,-16.78402],[32.75428,-16.78361],[32.75415,-16.78347],[32.75388,-16.78339],[32.75352,-16.78316],[32.75348,-16.78282],[32.75359,-16.78251],[32.75321,-16.78209],[32.75287,-16.78226],[32.75257,-16.78221],[32.75249,-16.78213],[32.75235,-16.78162],[32.75211,-16.78113],[32.75283,-16.78027],[32.75316,-16.78035],[32.75309,-16.78023],[32.75321,-16.78019],[32.75298,-16.78001],[32.75332,-16.77993],[32.75319,-16.77986],[32.75341,-16.7797],[32.75372,-16.77899],[32.75374,-16.77873],[32.75399,-16.77833],[32.7542,-16.7772],[32.75424,-16.77665],[32.75419,-16.77639],[32.75449,-16.77621],[32.75458,-16.77605],[32.75455,-16.7749],[32.75482,-16.77478],[32.75494,-16.77464],[32.75524,-16.77455],[32.75543,-16.77419],[32.75543,-16.77346],[32.75552,-16.77332],[32.75559,-16.77302],[32.75544,-16.77294],[32.75539,-16.77279],[32.75535,-16.77236],[32.75495,-16.77216],[32.75429,-16.77155],[32.75389,-16.77106],[32.75415,-16.7706],[32.75414,-16.7704],[32.75384,-16.77039],[32.75365,-16.77014],[32.75356,-16.77013],[32.75337,-16.77026],[32.7528,-16.77042],[32.75263,-16.76988],[32.75254,-16.76975],[32.75247,-16.76977],[32.75187,-16.77095],[32.75171,-16.77106],[32.75158,-16.77105],[32.75134,-16.77086],[32.75103,-16.77096],[32.75084,-16.77091],[32.7505,-16.7707],[32.75021,-16.7704],[32.75018,-16.77051],[32.75033,-16.77132],[32.75027,-16.77155],[32.74974,-16.77209],[32.74941,-16.7723],[32.74924,-16.77256],[32.74896,-16.77242],[32.74878,-16.77241],[32.74865,-16.7725],[32.74851,-16.77293],[32.74837,-16.77301],[32.74679,-16.77334],[32.74621,-16.77338],[32.74544,-16.77318],[32.74494,-16.77314],[32.74475,-16.77319],[32.74461,-16.77331],[32.74403,-16.77322],[32.74337,-16.77335],[32.74308,-16.77352],[32.74237,-16.77363],[32.74232,-16.77356],[32.74248,-16.77325],[32.7427,-16.77245],[32.74307,-16.77189],[32.74304,-16.77182],[32.74244,-16.77197],[32.74211,-16.77229],[32.74186,-16.77267],[32.74105,-16.77299],[32.74089,-16.77288],[32.7407,-16.7724],[32.74053,-16.77221],[32.74003,-16.7727],[32.73995,-16.77262],[32.73974,-16.77214],[32.73955,-16.77209],[32.73916,-16.77336],[32.73904,-16.77341],[32.73873,-16.77331],[32.73819,-16.77285],[32.73805,-16.7728],[32.73791,-16.77301],[32.73781,-16.77334],[32.73778,-16.7737],[32.73768,-16.77387],[32.73761,-16.77387],[32.73743,-16.77358],[32.73713,-16.77346],[32.73674,-16.77361],[32.73634,-16.77354],[32.73573,-16.77356],[32.73538,-16.7732],[32.73508,-16.77301],[32.73497,-16.77256],[32.73512,-16.77195],[32.73514,-16.77145],[32.73504,-16.7706],[32.73508,-16.77032],[32.73506,-16.76995],[32.7351,-16.76954],[32.73528,-16.76901],[32.73509,-16.76848],[32.73505,-16.76797],[32.73492,-16.7678],[32.73467,-16.7677],[32.73379,-16.76817],[32.73361,-16.76848],[32.73336,-16.7687],[32.73329,-16.76867],[32.73318,-16.76833],[32.73302,-16.76814],[32.73269,-16.76811],[32.73246,-16.7682],[32.73234,-16.768],[32.73253,-16.76767],[32.73257,-16.76732],[32.7328,-16.76721],[32.73356,-16.76655],[32.73374,-16.76611],[32.73374,-16.76585],[32.73364,-16.76566],[32.73338,-16.7655],[32.7331,-16.76511],[32.73289,-16.7643],[32.73282,-16.76427],[32.73285,-16.76414],[32.73231,-16.76368],[32.73219,-16.76384],[32.73208,-16.76366],[32.73146,-16.7633],[32.73085,-16.76365],[32.73047,-16.76359],[32.73019,-16.76371],[32.72988,-16.7643],[32.72937,-16.76469],[32.7292,-16.76465],[32.72885,-16.76431],[32.72862,-16.7643],[32.72822,-16.76436],[32.72804,-16.76446],[32.72778,-16.76479],[32.7276,-16.76483],[32.72758,-16.76474],[32.72772,-16.76439],[32.7281,-16.76372],[32.72798,-16.76337],[32.7269,-16.76367],[32.72582,-16.76425],[32.72537,-16.7644],[32.7249,-16.76497],[32.72476,-16.76501],[32.72453,-16.76487],[32.72415,-16.76476],[32.7241,-16.76462],[32.72365,-16.76413],[32.7233,-16.76354],[32.72303,-16.76322],[32.72243,-16.76292],[32.72224,-16.76292],[32.72169,-16.76311],[32.72143,-16.76308],[32.72115,-16.76254],[32.7205,-16.76175],[32.72042,-16.76194],[32.72031,-16.76205],[32.71977,-16.7622],[32.71924,-16.76205],[32.71901,-16.76214],[32.71903,-16.76145],[32.71893,-16.76145],[32.71892,-16.76151],[32.71884,-16.76143],[32.71884,-16.76059]];
+  var KMS = [[32.74898,-16.81235,2],[32.75491,-16.79987,4],[32.74955,-16.79447,6],[32.75389,-16.78633,8],[32.75495,-16.77216,10],[32.74263,-16.77269,12],[32.73361,-16.76848,14],[32.7241,-16.76469,16]];
+  var LMAP = null, LLAYERS = null, LCTRL = null, LMARK = {};
+  function mapTexts() {
+    if (!LMAP) return;
+    var el = document.getElementById("route-map");
+    el.setAttribute("aria-label", t("map_title"));
+    if (LMARK.s) LMARK.s.setTooltipContent(t("map_start") + ": Portela");
+    if (LMARK.e) LMARK.e.setTooltipContent(t("map_end") + ": Machico");
+    if (LCTRL) LMAP.removeControl(LCTRL);
+    var base = {};
+    base[t("lyr_sat")] = LLAYERS.sat;
+    base[t("lyr_topo")] = LLAYERS.topo;
+    base[t("lyr_map")] = LLAYERS.osm;
+    LCTRL = L.control.layers(base, null, { collapsed: true }).addTo(LMAP);
+  }
+  function initMap() {
+    if (typeof L === "undefined" || !L.map) return;
+    try {
+      var el = document.getElementById("route-map");
+      el.hidden = false;
+      var map = L.map(el, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
+      var sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Imagery © Esri, Maxar, Earthstar Geographics" });
+      var topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, subdomains: "abc", attribution: "© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)" });
+      var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" });
+      sat.addTo(map);
+      L.polyline(TRACK, { color: "#FFFFFF", weight: 8, opacity: 0.95, lineJoin: "round" }).addTo(map);
+      var line = L.polyline(TRACK, { color: "#D6246E", weight: 4, lineJoin: "round" }).addTo(map);
+      KMS.forEach(function (k) {
+        L.marker([k[0], k[1]], { icon: L.divIcon({ className: "", html: '<div class="kmpin">' + k[2] + "</div>", iconSize: [22, 22] }), interactive: false, keyboard: false }).addTo(map);
+      });
+      LMARK.s = L.circleMarker(TRACK[0], { radius: 9, color: "#FFFFFF", weight: 2, fillColor: "#4C7A1F", fillOpacity: 1 }).bindTooltip("", { permanent: true, direction: "left", offset: [-8, 0] }).addTo(map);
+      LMARK.e = L.circleMarker(TRACK[TRACK.length - 1], { radius: 9, color: "#FFFFFF", weight: 2, fillColor: "#E07B00", fillOpacity: 1 }).bindTooltip("", { permanent: true, direction: "left", offset: [-8, 0] }).addTo(map);
+      map.fitBounds(line.getBounds(), { padding: [24, 24] });
+      LMAP = map; LLAYERS = { sat: sat, topo: topo, osm: osm };
+      mapTexts();
+      document.getElementById("route-svg").style.display = "none";
+      setTimeout(function () { map.invalidateSize(); map.fitBounds(line.getBounds(), { padding: [24, 24] }); }, 300);
+    } catch (e) {
+      LMAP = null;
+      document.getElementById("route-map").hidden = true;
+      document.getElementById("route-svg").style.display = "";
+    }
+  }
+
   /* ---- arranque ---- */
   var start = null;
   try { start = localStorage.getItem("atlanticas-lang"); } catch (e) {}
   if (!start) { var nv = (navigator.language || "pt").slice(0, 2).toLowerCase(); start = T[nv] ? nv : "pt"; }
   setLang(start);
+  initMap();
 
   /* regresso do Stripe */
   var q = new URLSearchParams(window.location.search);
