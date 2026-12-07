@@ -263,7 +263,8 @@
         </div>
         <div>
           <label for="f-birth" data-i18n="f_birth">Data de nascimento</label>
-          <input type="date" id="f-birth" name="birth" autocomplete="bday" required>
+          <input type="date" id="f-birth" name="birth" autocomplete="bday" min="1900-01-01" max="2011-02-27" required aria-describedby="f-birth-msg">
+          <div class="small" id="f-birth-msg" role="alert" style="color:#B81C5C;font-weight:600"></div>
         </div>
       </div>
       <fieldset>
@@ -569,6 +570,12 @@
   });
 
   /* aceita o código em minúsculas, com espaços ou sem hífen: K7M2QX9P -> K7M2-QX9P */
+  (function () {
+    var b = document.getElementById("f-birth"), m = document.getElementById("f-birth-msg");
+    function chk() { m.textContent = (b.value && b.value > "2011-02-27") ? t("err_under_age") : ""; }
+    b.addEventListener("input", chk); b.addEventListener("change", chk);
+    document.addEventListener("click", function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute("data-lang")) setTimeout(chk, 0); });
+  })();
   function nifOk(n) {
     if (!/^[1235689]\d{8}$|^(45|70|71|72|74|75|77|78|79|90|91|98|99)\d{7}$/.test(n)) return false;
     var sum = 0; for (var i = 0; i < 8; i++) sum += (+n[i]) * (9 - i);
@@ -750,6 +757,7 @@
     if (!body.name.trim() || !body.bib.trim() || !body.nif.trim() || !body.email.trim() || !body.country || !body.resident || !body.dial || !body.phone.trim() || !body.birth || !body.rules || !body.gdpr) {
       showMsg(t("err_invalid"), true); return;
     }
+    if (body.birth > "2011-02-27") { showMsg(t("err_under_age"), true); return; }   // menos de 16 anos no dia da prova (27/02/2027)
     var nifv = (body.nif || "").replace(/[\s.\-]/g, "").toUpperCase().replace(/^PT/, "");
     if (body.country === "Portugal" ? !nifOk(nifv) : !/^[A-Z0-9]{5,20}$/.test(nifv)) { showMsg(t("err_nif"), true); return; }
     elSubmit.disabled = true;
