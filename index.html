@@ -371,7 +371,7 @@
       ok_title: "Inscrição registada", code_label: "O teu código de inscrição",
       tr_intro: "Para confirmar a inscrição, faz uma transferência de {amount} até {deadline}.",
       tr_iban: "IBAN", tr_holder: "Titular", tr_ref: "Na descrição da transferência indica o código {code}.",
-      tr_after: "A inscrição fica confirmada depois de validarmos o pagamento e receberás um email de confirmação. Enviámos estas instruções para o teu email.",
+      tr_after: "Depois de pagares, envia o comprovativo de pagamento para {mail}, indicando o teu código. A inscrição fica confirmada depois de validarmos o pagamento e receberás um email de confirmação. Enviámos estas instruções para o teu email.",
       redirecting: "A abrir a página de pagamento…",
       pay_error: "Inscrição {code} registada, mas não foi possível abrir o pagamento. Tenta de novo.",
       checking: "A confirmar o pagamento…",
@@ -426,7 +426,7 @@
       ok_title: "Inscripción registrada", code_label: "Tu código de inscripción",
       tr_intro: "Para confirmar la inscripción, haz una transferencia de {amount} antes del {deadline}.",
       tr_iban: "IBAN", tr_holder: "Titular", tr_ref: "En el concepto de la transferencia indica el código {code}.",
-      tr_after: "La inscripción queda confirmada cuando validemos el pago y recibirás un correo de confirmación. Hemos enviado estas instrucciones a tu correo.",
+      tr_after: "Una vez realizado el pago, envía el justificante de pago a {mail}, indicando tu código. La inscripción queda confirmada cuando validemos el pago y recibirás un correo de confirmación. Hemos enviado estas instrucciones a tu correo.",
       redirecting: "Abriendo la página de pago…",
       pay_error: "Inscripción {code} registrada, pero no se pudo abrir el pago. Inténtalo de nuevo.",
       checking: "Confirmando el pago…",
@@ -481,7 +481,7 @@
       ok_title: "Registration recorded", code_label: "Your registration code",
       tr_intro: "To confirm your registration, make a transfer of {amount} by {deadline}.",
       tr_iban: "IBAN", tr_holder: "Account holder", tr_ref: "Please put the code {code} in the transfer description.",
-      tr_after: "Your registration is confirmed once we verify the payment, and you will receive a confirmation email. We have sent these instructions to your email.",
+      tr_after: "After paying, please email the proof of payment to {mail}, quoting your code. Your registration is confirmed once we verify the payment, and you will receive a confirmation email. We have sent these instructions to your email.",
       redirecting: "Opening the payment page…",
       pay_error: "Registration {code} recorded, but the payment page could not be opened. Please try again.",
       checking: "Confirming the payment…",
@@ -637,7 +637,7 @@
       var dd = document.createElement("dd"); dd.textContent = x[1] || "—";
       dl.appendChild(dt); dl.appendChild(dd);
     });
-    panel(t("ok_title"), [codeEl(r.code), para(t("tr_intro", { amount: AMOUNT[lang], deadline: DEADLINE[lang] })), dl, para(t("tr_ref", { code: r.code })), para(t("tr_after"))]);
+    panel(t("ok_title"), [codeEl(r.code), para(t("tr_intro", { amount: AMOUNT[lang], deadline: DEADLINE[lang] })), dl, para(t("tr_ref", { code: r.code })), para(t("tr_after", { mail: ORG_EMAIL }))]);
     hideForm();
   }
 
