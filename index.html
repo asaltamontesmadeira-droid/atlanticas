@@ -272,6 +272,11 @@
         <label class="opt"><input type="radio" name="resident" value="Sim" required><span data-i18n="yes">Sim</span></label>
         <label class="opt"><input type="radio" name="resident" value="Não"><span data-i18n="no">Não</span></label>
       </fieldset>
+      <fieldset>
+        <div class="lbl" data-i18n="f_transport">Necessitas de transporte para a partida (Portela)?</div>
+        <label class="opt"><input type="radio" name="transport" value="Sim" required><span data-i18n="yes">Sim</span></label>
+        <label class="opt"><input type="radio" name="transport" value="Não"><span data-i18n="no">Não</span></label>
+      </fieldset>
       <div class="row2 row-phone">
         <div>
           <label for="f-dial" data-i18n="f_dial">Indicativo</label>
@@ -395,7 +400,7 @@
       reg_p3: "Cada passo conta. Reserva o teu lugar nas Atlânticas!",
       reg_intro: "Inscrições até {regdeadline}. Inscrição: {amount}. O pagamento (cartão, MB WAY ou transferência bancária) tem o mesmo prazo.",
       f_name: "Nome completo", f_email: "Email", f_country: "País", f_birth: "Data de nascimento",
-      f_resident: "É residente na Região Autónoma da Madeira?", yes: "Sim", no: "Não",
+      f_resident: "É residente na Região Autónoma da Madeira?", yes: "Sim", no: "Não", f_transport: "Necessitas de transporte para a partida (Portela)?",
       f_dial: "Indicativo", f_phone: "Telemóvel", f_pay: "Como queres pagar?",
       pay_online: "Cartão ou MB WAY (confirmação imediata)", pay_transfer: "Transferência bancária",
       f_rules_pre: "Li e aceito o ", f_rules_link: "regulamento da prova",
@@ -450,7 +455,7 @@
       reg_p3: "Cada paso cuenta. ¡Reserva tu plaza en las Atlânticas!",
       reg_intro: "Inscripciones hasta el {regdeadline}. Inscripción: {amount}. El pago (tarjeta, MB WAY o transferencia bancaria) tiene el mismo plazo.",
       f_name: "Nombre completo", f_email: "Correo electrónico", f_country: "País", f_birth: "Fecha de nacimiento",
-      f_resident: "¿Es residente en la Región Autónoma de Madeira?", yes: "Sí", no: "No",
+      f_resident: "¿Es residente en la Región Autónoma de Madeira?", yes: "Sí", no: "No", f_transport: "¿Necesitas transporte hasta la salida (Portela)?",
       f_dial: "Prefijo", f_phone: "Teléfono móvil", f_pay: "¿Cómo quieres pagar?",
       pay_online: "Tarjeta o MB WAY (confirmación inmediata)", pay_transfer: "Transferencia bancaria",
       f_rules_pre: "He leído y acepto el ", f_rules_link: "reglamento de la carrera",
@@ -505,7 +510,7 @@
       reg_p3: "Every step counts. Reserve your place at Atlânticas!",
       reg_intro: "Registration until {regdeadline}. Fee: {amount}. Payment (card, MB WAY or bank transfer) has the same deadline.",
       f_name: "Full name", f_email: "Email", f_country: "Country", f_birth: "Date of birth",
-      f_resident: "Are you a resident of the Madeira Autonomous Region?", yes: "Yes", no: "No",
+      f_resident: "Are you a resident of the Madeira Autonomous Region?", yes: "Yes", no: "No", f_transport: "Do you need transport to the start (Portela)?",
       f_dial: "Dial code", f_phone: "Mobile phone", f_pay: "How do you want to pay?",
       pay_online: "Card or MB WAY (instant confirmation)", pay_transfer: "Bank transfer",
       f_rules_pre: "I have read and accept the ", f_rules_link: "race regulations",
@@ -741,6 +746,7 @@
     if (!configured()) { showMsg(t("err_unconfigured"), true); return; }
     var f = form.elements;
     var res = form.querySelector('input[name="resident"]:checked');
+    var trn = form.querySelector('input[name="transport"]:checked');
     var met = form.querySelector('input[name="method"]:checked');
     var dn = names("pt");
     var body = {
@@ -748,13 +754,14 @@
       name: f.name.value, bib: f.bib.value, nif: f.nif.value, fatura: document.getElementById("f-fatura").checked, email: f.email.value,
       country: elCountry.value ? nameOf(dn, elCountry.value) : "",
       resident: res ? res.value : "",
+      transport: trn ? trn.value : "",
       dial: DIALMAP[elDial.value] || "", phone: f.phone.value, birth: f.birth.value,
       method: met ? met.value : "",
       rules: document.getElementById("f-rules").checked,
       gdpr: document.getElementById("f-gdpr").checked,
       website: document.getElementById("f-website").value
     };
-    if (!body.name.trim() || !body.bib.trim() || !body.nif.trim() || !body.email.trim() || !body.country || !body.resident || !body.dial || !body.phone.trim() || !body.birth || !body.rules || !body.gdpr) {
+    if (!body.name.trim() || !body.bib.trim() || !body.nif.trim() || !body.email.trim() || !body.country || !body.resident || !body.transport || !body.dial || !body.phone.trim() || !body.birth || !body.rules || !body.gdpr) {
       showMsg(t("err_invalid"), true); return;
     }
     if (body.birth > "2011-02-27") { showMsg(t("err_under_age"), true); return; }   // menos de 16 anos no dia da prova (27/02/2027)
